@@ -6,12 +6,16 @@ export type TokenUsage = {
   outputTokens: number;
   isEstimated?: boolean;
 };
+/** A thumbs up or down on an assistant answer; null means not rated. */
+export type MessageRating = 'up' | 'down' | null;
 export type Message = {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   toolsUsed?: string[];
   usage?: TokenUsage;
+  rating?: MessageRating;
+  ratingReason?: string;
 };
 
 export async function listChats(): Promise<Chat[]> {
@@ -50,4 +54,17 @@ export function streamMessage(content: string, conversationId?: string, disabled
       disabledTools: conversationId || !disabledTools?.length ? undefined : disabledTools,
     }),
   });
+}
+
+/** Saves a rating, with an optional reason, on an assistant message. A null rating clears it. */
+export async function rateMessage(
+  chatId: string,
+  messageId: string,
+  rating: MessageRating,
+  reason?: string,
+): Promise<Message> {
+  return (await request<{ message: Message }>(`/conversation/${chatId}/messages/${messageId}/feedback`, {
+    method: 'PATCH',
+    body: JSON.stringify({ rating, reason }),
+  })).message;
 }

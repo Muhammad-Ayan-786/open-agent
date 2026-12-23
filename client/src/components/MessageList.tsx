@@ -4,6 +4,7 @@ import { Icon } from './Icon.tsx';
 import { IconButton } from './IconButton.tsx';
 import { StatusChip, ToolBadge } from './ToolBadge.tsx';
 import { AvailableTools } from './AvailableTools.tsx';
+import { MessageFeedback } from './MessageFeedback.tsx';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import type { ReactNode } from 'react';
@@ -79,6 +80,7 @@ function AssistantMessage({ message, busy, activeTools }: { message: Message; bu
       {!pending && message.content && (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <CopyButton text={message.content} />
+          <MessageFeedback message={message} />
           {message.usage && (
             <span className="text-xs text-muted">
               {message.usage.isEstimated ? '~' : ''}
