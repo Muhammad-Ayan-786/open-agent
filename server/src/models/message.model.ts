@@ -16,11 +16,11 @@ interface MessageFields {
   role: 'user' | 'assistant';
   content: string;
   toolsUsed: string[];
+  createdAt: Date;
+  updatedAt: Date;
   usage?: TokenUsage;
   rating: MessageRating;
   ratingReason?: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 const tokenUsageSchema = new Schema<TokenUsage>(
