@@ -162,7 +162,7 @@ function AssistantMessage({
       {!pending && message.content && (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <CopyButton text={message.content} />
-          {!busy && !message.stopped && isPersistedMessageId(message.id) && <MessageFeedback message={message} />}
+          {!message.stopped && <MessageFeedback message={message} />}
           {!busy && !message.stopped && isPersistedMessageId(message.id) && (
             <IconButton
               label="Branch from this message"
