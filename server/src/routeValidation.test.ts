@@ -32,6 +32,8 @@ function authApp() {
     refresh: spyHandler(),
     logout: spyHandler(),
     me: spyHandler(),
+    updateMe: spyHandler(),
+    changePassword: spyHandler(),
   };
   const app = express();
   app.use(express.json());
@@ -53,6 +55,7 @@ function chatApp() {
     listMessages: spyHandler(),
     rateMessage: spyHandler(),
     get: spyHandler(),
+    search: spyHandler(),
   };
   const app = express();
   app.use(express.json());
