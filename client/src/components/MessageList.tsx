@@ -370,7 +370,8 @@ const AssistantMessage = memo(function AssistantMessage({
               translations={message.translations}
             />
           )}
-          {!message.stopped && <MessageFeedback message={message} />}
+          {/* Only a saved, complete answer can be rated; a stopped one was never stored. */}
+          {!message.stopped && isPersistedMessageId(message.id) && <MessageFeedback message={message} />}
           {!busy && !message.stopped && isPersistedMessageId(message.id) && (
             <IconButton
               label="Branch from this message"

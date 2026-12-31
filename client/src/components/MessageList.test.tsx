@@ -658,7 +658,7 @@ describe('MessageList web search sources', () => {
 
 
 describe('MessageList feedback', () => {
-  it('shows feedback buttons only under finished answers', () => {
+  it('shows feedback buttons only under saved, finished answers', () => {
     render(
       <MemoryRouter initialEntries={['/chats/chat-1']}>
         <Routes>
@@ -668,7 +668,9 @@ describe('MessageList feedback', () => {
               <MessageList
                 messages={[
                   userMessage('Hi'),
-                  assistantMessage('Hello!'),
+                  { ...assistantMessage('Hello!'), id: '507f1f77bcf86cd799439011' },
+                  { id: '507f1f77bcf86cd799439012', role: 'assistant', content: 'Stopped', stopped: true },
+                  { id: 'temporary-id', role: 'assistant', content: 'Not saved' },
                   { id: 'assistant-pending', role: 'assistant', content: 'Still wri' },
                 ]}
                 busy
