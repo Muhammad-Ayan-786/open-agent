@@ -7,6 +7,10 @@ export interface TokenUsage {
   isEstimated?: boolean;
 }
 
+export interface ToolStep {
+  name: string;
+  input: string;
+}
 /** A user's feedback on an assistant answer; null means not rated. */
 export type MessageRating = 'up' | 'down' | null;
 
@@ -16,6 +20,7 @@ interface MessageFields {
   role: 'user' | 'assistant';
   content: string;
   toolsUsed: string[];
+  toolSteps: ToolStep[];
   createdAt: Date;
   updatedAt: Date;
   usage?: TokenUsage;
@@ -32,6 +37,14 @@ const tokenUsageSchema = new Schema<TokenUsage>(
   { _id: false },
 );
 
+const toolStepSchema = new Schema<ToolStep>(
+  {
+    name: { type: String, required: true },
+    input: { type: String, default: '' },
+  },
+  { _id: false },
+);
+
 const messageSchema = new Schema<MessageFields>(
   {
     chatId: { type: Schema.Types.ObjectId, ref: 'Chat', required: true },
@@ -39,6 +52,7 @@ const messageSchema = new Schema<MessageFields>(
     role: { type: String, enum: ['user', 'assistant'], required: true },
     content: { type: String, required: true },
     toolsUsed: { type: [String], default: [] },
+    toolSteps: { type: [toolStepSchema], default: [] },
     usage: { type: tokenUsageSchema, required: false },
     rating: { type: String, enum: ['up', 'down', null], default: null },
     ratingReason: { type: String, maxlength: 500 },

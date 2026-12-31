@@ -16,6 +16,16 @@ export type TokenUsage = {
   outputTokens: number;
   isEstimated?: boolean;
 };
+export type ToolStep = {
+  name: string;
+  input: string;
+};
+export type ActiveTool = {
+  id: string;
+  name: string;
+  status: 'started' | 'finished';
+  input?: string;
+};
 /** A thumbs up or down on an assistant answer; null means not rated. */
 export type MessageRating = 'up' | 'down' | null;
 
@@ -24,6 +34,7 @@ export type Message = {
   role: 'user' | 'assistant';
   content: string;
   toolsUsed?: string[];
+  toolSteps?: ToolStep[];
   usage?: TokenUsage;
   stopped?: boolean;
   rating?: MessageRating;
